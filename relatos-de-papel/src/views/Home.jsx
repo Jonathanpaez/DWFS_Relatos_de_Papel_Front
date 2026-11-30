@@ -1,3 +1,6 @@
+import { useCatalog } from "../hooks/useCatalog";
+
 export default function Home() {
-  return <h1>Home</h1>;
+  const { books } = useCatalog();
+  return <h1>Home: {books.length} libros</h1>;
 }

@@ -7,6 +7,7 @@ import Login from "./views/Login.jsx";
 import ForgotPassword from "./views/ForgotPassword.jsx";
 import Home from "./views/Home.jsx";
 import BookDetail from "./views/BookDetail.jsx";
+import Cart from "./views/Cart.jsx";
 import Checkout from "./views/Checkout.jsx";
 import Profile from "./views/Profile.jsx";
 import Admin from "./views/Admin.jsx";
@@ -26,6 +27,7 @@ export default function App() {
         <Route element={<ShopLayout />}>
           <Route path="home" element={<Home />} />
           <Route path="books/:bookId" element={<BookDetail />} />
+          <Route path="cart" element={<Cart />} />
         </Route>
 
         <Route element={<PrivateRoute />}>

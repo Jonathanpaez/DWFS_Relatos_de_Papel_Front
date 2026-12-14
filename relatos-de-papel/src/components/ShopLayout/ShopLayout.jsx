@@ -4,7 +4,6 @@ export default function(){
     return (
     <>
       <Outlet />
-      <aside>Carrito (P3)</aside>
     </>
   );
 }

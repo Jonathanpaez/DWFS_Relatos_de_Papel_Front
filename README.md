@@ -2,7 +2,9 @@
 
 SPA de una librería online hecha con **React 19 + React Router 7 + Vite**, para la **Actividad 1 de Desarrollo Web Full Stack** (Máster UNIR). Incluye el MVP definido en DGPS y MDCS, con datos simulados (sin back-end).
 
-- **Despliegue:** _pendiente: añadir la URL de Vercel_
+- **Despliegue (*preview* de `feature/auth-routing`):** https://dwfs-relatos-de-papel-front-git-feature-auth-routing-dwfs1.vercel.app/
+  > ⚠️ Hoy devuelve **403** y pide iniciar sesión en Vercel: tiene activada la *Deployment Protection*, así que solo la abre quien esté dentro de la cuenta. Hay que desactivarla en Vercel → Settings → Deployment Protection para que el corrector pueda entrar.
+- **Despliegue de producción (`main`):** _pendiente: es esta URL la que va en `url-despliegue.txt` y en la entrega_
 - **Entrega:** 18-12-2026, 17:59 (hora de Ecuador) · **entrega interna del grupo: 17-12-2026**
 
 ---

@@ -1,0 +1,13 @@
+Relatos de Papel · Front-end (SPA React)
+Actividad 1 · Desarrollo Web Full Stack · Máster UNIR
+
+URL del proyecto desplegado (Vercel, producción):
+https://dwfs-relatos-de-papel-front.vercel.app/
+
+Repositorio:
+https://github.com/Jonathanpaez/DWFS_Relatos_de_Papel_Front
+
+Usuarios de prueba (no hay registro: el enunciado lo excluye):
+  Lectora         ana@relatos.com    / 1234
+  Lector          luis@relatos.com   / abcd
+  Administradora  admin@relatos.com  / admin123

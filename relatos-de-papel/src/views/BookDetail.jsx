@@ -9,6 +9,7 @@ import ReviewList from "../components/ReviewList/ReviewList.jsx";
 import StarRating from "../components/StarRating/StarRating.jsx";
 import StockBadge from "../components/StockBadge/StockBadge.jsx";
 import { useBooks } from "../hooks/useBooks.js";
+import { useDocumentTitle } from "../hooks/useDocumentTitle.js";
 import { useCart } from "../hooks/useCart.js";
 import { formatLanguage, formatPrice } from "../utils/format.js";
 
@@ -76,6 +77,8 @@ function BackLink() {
 
 function BookDetailContent({ book, books }) {
   const { lines, addToCart, stockOf } = useCart();
+  // La pestaña del navegador muestra el título del libro (P1-07).
+  useDocumentTitle(book.title);
   const [quantity, setQuantity] = useState(1);
   const [feedback, setFeedback] = useState(null);
 

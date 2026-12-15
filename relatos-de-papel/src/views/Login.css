@@ -208,3 +208,15 @@
   outline: 2px solid var(--accent, #aa3bff);
   outline-offset: 2px;
 }
+
+.login__forgot {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  text-align: right;
+  color: var(--text, #6b6375);
+}
+
+.login__forgot:focus-visible {
+  outline: 2px solid var(--accent, #aa3bff);
+  outline-offset: 2px;
+}

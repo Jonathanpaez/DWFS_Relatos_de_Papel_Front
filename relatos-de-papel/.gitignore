@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Datos del servidor (se generan al arrancar)
+server/data/db.json
+server/data/*.tmp
+server/uploads/*
+!server/uploads/.gitkeep

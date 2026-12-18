@@ -1,6 +1,6 @@
 # 📚 Relatos de Papel · Front-end
 
-SPA de una librería online hecha con **React 19 + React Router 7 + Vite**, para la **Actividad 1 de Desarrollo Web Full Stack** (Máster UNIR). Incluye el MVP definido en DGPS y MDCS, con datos simulados (sin back-end).
+SPA de una librería online hecha con **React 19 + React Router 7 + Vite**, para la **Actividad 1 de Desarrollo Web Full Stack** (Máster UNIR). Incluye el MVP definido en DGPS y MDCS, con datos simulados, y el **área administrativa** integrada en `/admin` (antes el proyecto `relatos-admin`), que funciona contra una API en Node (`server/server.js`).
 
 - **Despliegue (*preview* de `feature/auth-routing`):** https://dwfs-relatos-de-papel-front-git-feature-auth-routing-dwfs1.vercel.app/
   > ⚠️ Hoy devuelve **403** y pide iniciar sesión en Vercel: tiene activada la *Deployment Protection*, así que solo la abre quien esté dentro de la cuenta. Hay que desactivarla en Vercel → Settings → Deployment Protection para que el corrector pueda entrar.
@@ -36,17 +36,19 @@ El proyecto está en la carpeta `relatos-de-papel`:
 ```bash
 cd relatos-de-papel
 npm install      # descarga las dependencias (node_modules no se sube al repositorio)
-npm run dev      # http://localhost:5173
+npm run dev      # tienda http://localhost:5173 · administración http://localhost:5173/admin
 ```
 
 | Script | Para qué |
 |---|---|
-| `npm run dev` | Servidor de desarrollo con recarga en caliente |
+| `npm run dev` | Tienda (Vite) + API del panel (Node) con recarga en caliente |
 | `npm run lint` | Revisa el código con Oxlint |
-| `npm run build` | Genera la versión de producción en `dist/` (lo mismo que hace Vercel) |
-| `npm run preview` | Sirve `dist/` en local para probar la versión de producción |
+| `npm run build` | Genera la versión de producción en `dist/` |
+| `npm start` | Servidor único de producción: tienda, `/admin` y API en http://localhost:3000 |
 
-Usuarios de prueba: `ana@relatos.com / 1234` (lectora) · `admin@relatos.com / admin123` (administrador).
+Detalles del panel, cuentas del personal y despliegue: [relatos-de-papel/README.md](relatos-de-papel/README.md).
+
+Usuarios de prueba: `ana@relatos.com / 1234` (lectora) · `admin@relatos.com / admin123` (administrador de la tienda) · panel `/admin`: `admin@relatosdepapel.com / Admin2026!`.
 
 ---
 

@@ -1,0 +1,163 @@
+/* Generado a partir de relatos-admin/public/css/app.css: todos los selectores van bajo .rp-admin */
+/* Relatos de Papel · Administración — tema "sala de lectura": verde biblioteca + latón */
+.rp-admin{
+  --bg:#eef3f0;--sf:#ffffff;--sf2:#e4ece8;--ink:#16302b;--mut:#566a64;--line:#d3dfd9;
+  --pri:#1d5c52;--pri-h:#164a42;--pri-i:#ffffff;--soft:#d8ece5;--acc:#b0802a;
+  --bad:#a63a2b;--bad-s:#f6dfda;--ok:#1f7a4a;--ok-s:#d6efdf;--wa:#8a5a00;--wa-s:#f8ebc8;
+  --sh:0 1px 2px #10302a14,0 10px 28px #10302a12;--ring:#1d5c5266;color-scheme:light}
+.rp-admin[data-theme=dark]{
+  --bg:#0e1614;--sf:#15201d;--sf2:#1d2a26;--ink:#e6efeb;--mut:#9bb0a8;--line:#27372f;
+  --pri:#6fcfb8;--pri-h:#8adbc7;--pri-i:#07201a;--soft:#1b3a33;--acc:#e0b45a;
+  --bad:#f08a78;--bad-s:#3b1f1a;--ok:#7bd9a2;--ok-s:#173a27;--wa:#efc66d;--wa-s:#3a2e12;
+  --sh:0 1px 2px #0008,0 10px 28px #0006;--ring:#6fcfb88c;color-scheme:dark}
+.rp-admin, .rp-admin *{box-sizing:border-box}
+.rp-admin{scroll-padding-top:80px}
+.rp-admin{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+.rp-admin h1,.rp-admin h2,.rp-admin h3,.rp-admin .brand{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;margin:0;font-weight:700;letter-spacing:-.01em}
+.rp-admin h1{font-size:32px;line-height:1.2}.rp-admin h2{font-size:19.2px}
+.rp-admin p{margin:0}.rp-admin .muted{color:var(--mut)}.rp-admin .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rp-admin a{color:var(--pri)}
+.rp-admin :focus-visible{outline:3px solid var(--ring);outline-offset:2px;border-radius:8px}
+
+/* Barra superior */
+.rp-admin .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:0 28px;height:68px;background:var(--sf);border-bottom:1px solid var(--line)}
+.rp-admin .brand{display:flex;align-items:center;gap:10px;font-size:17.6px;white-space:nowrap}
+.rp-admin .logo{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--pri);color:var(--pri-i);font:700 13.6px Georgia,serif}
+.rp-admin .top nav{display:flex;gap:2px;flex:1;overflow-x:auto;height:100%;scrollbar-width:thin}
+.rp-admin .top nav a{display:flex;align-items:center;padding:0 11px;font-size:14.88px;color:var(--mut);text-decoration:none;font-weight:500;white-space:nowrap;border-bottom:3px solid transparent;margin-top:3px}
+.rp-admin .top nav a:hover{color:var(--ink)}
+.rp-admin .top nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
+.rp-admin .who{font-size:13.6px;color:var(--mut);white-space:nowrap;display:none}
+@media (min-width:1600px){.rp-admin .who{display:block}}
+
+/* Botones */
+.rp-admin .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid transparent;font-weight:600;font-size:15.2px;font-family:inherit;cursor:pointer;transition:background .15s,border-color .15s,transform .05s}
+.rp-admin .btn:active{transform:translateY(1px)}.rp-admin .btn:disabled{opacity:.55;cursor:not-allowed}
+.rp-admin .btn.pri{background:var(--pri);color:var(--pri-i)}.rp-admin .btn.pri:hover:not(:disabled){background:var(--pri-h)}
+.rp-admin .btn.sec{background:var(--sf);border-color:var(--line);color:var(--ink)}.rp-admin .btn.sec:hover{border-color:var(--pri)}
+.rp-admin .btn.tonal{background:var(--soft);color:var(--pri)}.rp-admin .btn.tonal:hover{filter:brightness(.96)}
+.rp-admin .btn.ghost{background:transparent;color:var(--mut)}.rp-admin .btn.ghost:hover{color:var(--bad);background:var(--bad-s)}
+.rp-admin .btn.sm{min-height:34px;padding:0 12px;font-size:13.6px}.rp-admin .btn.full{width:100%}
+.rp-admin .icon{width:42px;padding:0;font-size:17.6px}
+
+/* Página */
+.rp-admin main.page{max-width:1320px;margin:0 auto;padding:22px 28px 64px}
+.rp-admin .crumbs{display:flex;gap:8px;align-items:center;font-size:13.6px;color:var(--mut);margin-bottom:6px}
+.rp-admin .crumbs a{color:var(--mut)}.rp-admin .crumbs b{color:var(--ink);font-weight:600}
+.rp-admin .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:6px 0 22px;flex-wrap:wrap}
+.rp-admin .head .acts{display:flex;gap:10px;flex-wrap:wrap}
+.rp-admin .card{background:var(--sf);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:20px}
+.rp-admin .split{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;align-items:start}
+.rp-admin .split.one{grid-template-columns:minmax(0,1fr)}
+.rp-admin .side{position:sticky;top:88px}
+.rp-admin .side header,.rp-admin .modal header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.rp-admin .side header{padding-bottom:12px;border-bottom:1px solid var(--line)}
+
+/* Resumen */
+.rp-admin .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.rp-admin .tile{display:flex;align-items:center;gap:16px;padding:20px;border-radius:16px;background:var(--sf);border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:var(--sh);transition:border-color .15s,transform .15s}
+.rp-admin .tile:hover{border-color:var(--pri);transform:translateY(-2px)}
+.rp-admin .tile .ic{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:var(--soft);color:var(--pri);font:700 18.4px Georgia,serif}
+.rp-admin .tile h3{font-size:16.8px}.rp-admin .tile p{font-size:14.08px;color:var(--mut)}.rp-admin .tile .go{margin-left:auto;font-size:24px;color:var(--acc)}
+
+/* Búsqueda y filtros */
+.rp-admin .bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.rp-admin .search input{width:300px;max-width:100%}
+.rp-admin .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rp-admin .chip{min-height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--sf);color:var(--mut);font-weight:600;font-size:13.6px;font-family:inherit;cursor:pointer}
+.rp-admin .chip:hover{border-color:var(--pri);color:var(--ink)}.rp-admin .chip.on{background:var(--soft);border-color:var(--pri);color:var(--pri)}
+
+/* Tabla */
+.rp-admin .tw{overflow-x:auto}
+.rp-admin table{width:100%;border-collapse:collapse}
+.rp-admin th{padding:10px 12px;text-align:left;font-size:13.12px;color:var(--mut);font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap}
+.rp-admin td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.rp-admin tbody tr{cursor:pointer;box-shadow:inset 3px 0 0 transparent}
+.rp-admin tbody tr:hover{background:var(--sf2)}
+.rp-admin tbody tr.sel{background:var(--soft);box-shadow:inset 3px 0 0 var(--acc)}
+.rp-admin td.act{text-align:right;white-space:nowrap}.rp-admin td.act .btn{margin-left:6px}
+.rp-admin .count,.rp-admin .empty{padding:14px 12px 2px;font-size:13.6px}.rp-admin .empty{text-align:center;padding:28px}
+.rp-admin .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.48px;font-weight:600;background:var(--sf2);color:var(--mut)}
+.rp-admin .tag.ok{background:var(--ok-s);color:var(--ok)}.rp-admin .tag.bad{background:var(--bad-s);color:var(--bad)}.rp-admin .tag.wa{background:var(--wa-s);color:var(--wa)}.rp-admin .tag.ed{background:var(--soft);color:var(--pri)}
+
+/* Formularios */
+.rp-admin .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rp-admin .fld{grid-column:1/-1;display:flex;flex-direction:column;gap:5px}.rp-admin .fld.half{grid-column:span 1}
+.rp-admin label,.rp-admin .lbl{font-size:13.6px;font-weight:600}
+.rp-admin input:not([type=checkbox]):not([type=radio]):not([type=file]),.rp-admin select,.rp-admin textarea{width:100%;min-height:42px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.rp-admin textarea{resize:vertical;min-height:84px}
+.rp-admin input:disabled,.rp-admin textarea:disabled{opacity:.75;background:var(--sf2)}
+.rp-admin input:focus,.rp-admin select:focus,.rp-admin textarea:focus{border-color:var(--pri)}
+.rp-admin small{color:var(--mut);font-size:12.8px}.rp-admin small.err,.rp-admin p.err{color:var(--bad);font-size:13.6px;font-weight:600}.rp-admin p.err{grid-column:1/-1}
+.rp-admin .opt{display:flex;align-items:center;gap:10px;font-weight:500;cursor:pointer;min-height:30px}
+.rp-admin .opt input{width:18px;height:18px;accent-color:var(--pri)}
+.rp-admin .group{display:flex;flex-direction:column;gap:2px}.rp-admin .group.row{flex-direction:row;gap:22px;flex-wrap:wrap}
+.rp-admin .sw{position:relative;display:flex;align-items:center;gap:12px;font-weight:600;cursor:pointer}
+.rp-admin .sw input{position:absolute;opacity:0;width:44px;height:24px;margin:0;cursor:pointer}
+.rp-admin .sw i{width:44px;height:24px;border-radius:999px;background:var(--line);position:relative;transition:background .2s;flex:none}
+.rp-admin .sw i::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
+.rp-admin .sw input:checked+i{background:var(--pri)}.rp-admin .sw input:checked+i::after{transform:translateX(20px)}
+.rp-admin .sw input:focus-visible+i{outline:3px solid var(--ring);outline-offset:2px}
+.rp-admin .file{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:4px;background:var(--bg);font-size:13.6px;min-width:0}
+.rp-admin .file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-admin .drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;display:grid;gap:8px;justify-items:center}
+.rp-admin .drop.on{border-color:var(--pri);background:var(--soft)}
+.rp-admin .files{display:grid;gap:8px;margin:14px 0}
+.rp-admin .fl{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line);border-radius:10px}.rp-admin .fl div{flex:1;min-width:0}
+.rp-admin .fl img,.rp-admin .fl .th{width:32px;height:32px;border-radius:6px;object-fit:cover;background:var(--soft);display:grid;place-items:center;font-size:11.2px;color:var(--pri)}
+
+/* Ventana modal */
+.rp-admin .overlay{position:fixed;inset:0;z-index:50;background:#08130fb3;display:grid;place-items:center;padding:20px;animation:rp-fade .15s}
+.rp-admin .modal{background:var(--sf);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:24px;width:min(680px,100%);max-height:calc(100vh - 40px);overflow:auto;animation:rp-pop .18s}
+.rp-admin .modal.sm{width:min(440px,100%)}.rp-admin .modal.lg{width:min(860px,100%)}
+.rp-admin .modal .foot{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.rp-admin .menu{display:grid;gap:8px;margin-top:6px}.rp-admin .menu .btn{justify-content:space-between;width:100%}
+.rp-admin .cover{display:grid;place-items:center;height:300px;margin:6px 0 14px;border-radius:12px;background:linear-gradient(135deg,var(--soft),var(--sf2));border:1px solid var(--line);color:var(--mut);font:italic 19.2px Georgia,serif;overflow:hidden;position:relative}
+.rp-admin .cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:23px;background:var(--pri);opacity:.85}
+.rp-admin .cover img{width:100%;height:100%;object-fit:contain;position:relative;background:var(--sf)}
+@keyframes rp-fade{from{opacity:0}}@keyframes rp-pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+
+/* Venta en mostrador */
+.rp-admin .venta{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.rp-admin .stack{display:grid;gap:20px}.rp-admin .row2{display:flex;gap:10px;align-items:end}.rp-admin .row2 .fld{flex:1}
+.rp-admin .sum{display:grid;gap:10px}.rp-admin .sum div{display:flex;justify-content:space-between}
+.rp-admin .sum .tot{font:700 22.4px Georgia,serif;padding-top:12px;border-top:1px solid var(--line);color:var(--pri)}
+.rp-admin .qty{width:76px!important;min-height:34px!important}
+
+/* Acceso */
+.rp-admin .adm-login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.rp-admin .login-card{width:min(480px,100%);padding:32px;display:grid;gap:16px}
+.rp-admin .login-card .brand{margin-bottom:4px}
+.rp-admin .tabs{display:flex;gap:4px;padding:4px;background:var(--sf2);border-radius:12px}
+.rp-admin .tabs button{flex:1;min-height:36px;border:0;border-radius:9px;background:transparent;color:var(--mut);font-weight:600;font-size:14.08px;font-family:inherit}
+.rp-admin .tabs button[aria-selected=true]{background:var(--sf);color:var(--ink);box-shadow:var(--sh)}.rp-admin .tabs button:disabled{opacity:.5}
+.rp-admin .corner{position:fixed;top:16px;right:16px}
+
+/* Notificaciones */
+.rp-admin .toasts{position:fixed;bottom:20px;right:20px;z-index:80;display:grid;gap:10px;max-width:min(380px,calc(100vw - 40px))}
+.rp-admin .toast{padding:12px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;box-shadow:var(--sh);animation:rp-pop .2s}
+.rp-admin .toast.err{background:var(--bad);color:#fff}
+
+@media (max-width:1100px){.rp-admin .split,.rp-admin .venta{grid-template-columns:minmax(0,1fr)}.rp-admin .side{position:static}}
+@media (max-width:720px){
+  .rp-admin .top{flex-wrap:wrap;height:auto;padding:8px 14px 0;gap:8px 10px}.rp-admin .top .brand{flex:1}
+  .rp-admin .top nav{order:3;flex:none;width:calc(100% + 28px);margin:0 -14px;padding:0 8px;height:46px;border-top:1px solid var(--line)}
+  .rp-admin .top nav a{margin-top:0}
+  .rp-admin main.page{padding:16px 14px 48px}.rp-admin h1{font-size:24.8px}.rp-admin .card{padding:16px}
+  .rp-admin .grid{grid-template-columns:1fr}.rp-admin .fld.half{grid-column:1/-1}
+  .rp-admin .search{flex:1 1 100%}.rp-admin .search input{width:100%}
+  .rp-admin .head .acts{width:100%}.rp-admin .head .acts .btn{flex:1}
+  .rp-admin td.act{white-space:normal}.rp-admin td.act .btn{margin:2px 0 2px 4px}
+  .rp-admin .modal{padding:18px}.rp-admin .login-card{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){.rp-admin, .rp-admin *{animation:none!important;transition:none!important}}
+
+/* Convivencia con la tienda (index.css usa estilos globales en #root, h1 y h2) */
+#root:has(> .rp-admin){width:auto;max-width:none;border:0;text-align:left;display:block}
+.rp-admin{min-height:100vh;text-align:left}
+.rp-admin h1,.rp-admin h2,.rp-admin h3{color:inherit;line-height:1.2}
+.rp-admin .top a.brand{color:var(--ink);text-decoration:none}
+.rp-admin .top .back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.rp-admin .top .back:hover{color:var(--pri)}
+.rp-admin .adm-login .back{position:fixed;top:22px;left:20px;color:var(--mut);font-weight:600;text-decoration:none}
+.rp-admin .adm-login .back:hover{color:var(--pri)}

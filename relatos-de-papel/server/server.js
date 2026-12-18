@@ -1,11 +1,19 @@
-'use strict';
-// Relatos de Papel · Administración — servidor sin dependencias (Node >= 18)
-const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
+// Relatos de Papel — servidor único sin dependencias (Node >= 18)
+//  · /api/*      API REST del área administrativa (sesiones, permisos por rol, subida de archivos)
+//  · /uploads/*  portadas, fotos y adjuntos subidos desde el panel
+//  · resto       la tienda React compilada (dist/), con vuelta a index.html para las rutas de React Router
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
-const PUB = path.join(__dirname, 'public'), UP = path.join(__dirname, 'uploads'), DBF = path.join(__dirname, 'data', 'db.json');
+const PUB = path.join(__dirname, '..', 'dist'), UP = path.join(__dirname, 'uploads'), DBF = path.join(__dirname, 'data', 'db.json');
 const COLS = ['libros', 'usuarios', 'contactos', 'roles', 'reclamos', 'resenas', 'cupones'];
 const UNICO = { libros: 'codigo', usuarios: 'codigo', contactos: 'codigo', roles: 'codigo', cupones: 'codigo' };
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.pdf': 'application/pdf', '.svg': 'image/svg+xml' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.pdf': 'application/pdf', '.svg': 'image/svg+xml' };
 const TIPOS = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif', 'application/pdf': 'pdf' };
 
 const uid = () => crypto.randomBytes(6).toString('hex');
@@ -130,12 +138,22 @@ async function api(req, res, [a, id]) {
   guardar(); return json(res, prev ? 200 : 201, a === 'usuarios' ? sinHash(rec) : rec);
 }
 
-function estatico(req, res, p) {
-  const base = p.startsWith('/uploads/') ? UP : PUB, rel = p.startsWith('/uploads/') ? p.slice(9) : (p === '/' ? 'index.html' : p.slice(1));
-  const f = path.normalize(path.join(base, decodeURIComponent(rel)));
-  if (!f.startsWith(base + path.sep) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { res.writeHead(404); return res.end('No encontrado'); }
-  res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-cache' });
+function enviar(res, f, cache) {
+  res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': cache });
   fs.createReadStream(f).pipe(res);
+}
+const esArchivo = f => fs.existsSync(f) && fs.statSync(f).isFile();
+function estatico(req, res, p) {
+  const sube = p.startsWith('/uploads/'), base = sube ? UP : PUB, rel = sube ? p.slice(9) : p.slice(1);
+  let f;
+  try { f = path.normalize(path.join(base, decodeURIComponent(rel))); } catch { res.writeHead(400); return res.end('Ruta no válida'); }
+  if (!f.startsWith(base + path.sep) && f !== base) { res.writeHead(404); return res.end('No encontrado'); }
+  if (esArchivo(f)) return enviar(res, f, p.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache');
+  // Archivo que no existe: un adjunto o un recurso con extensión da 404; cualquier otra ruta es de React Router.
+  if (sube || path.extname(p)) { res.writeHead(404); return res.end('No encontrado'); }
+  const index = path.join(PUB, 'index.html');
+  if (!esArchivo(index)) { res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Falta compilar la tienda: ejecuta «npm run build» y vuelve a iniciar el servidor.'); }
+  enviar(res, index, 'no-cache');
 }
 
 http.createServer(async (req, res) => {
@@ -143,4 +161,6 @@ http.createServer(async (req, res) => {
     const p = new URL(req.url, 'http://x').pathname;
     if (p.startsWith('/api/')) await api(req, res, p.slice(5).split('/').filter(Boolean)); else estatico(req, res, p);
   } catch (e) { if (!e.status) console.error(e); if (!res.headersSent) json(res, e.status || 500, { error: e.status ? e.message : 'Error interno del servidor' }); }
-}).listen(PORT, () => console.log(`Relatos de Papel · Administración → http://localhost:${PORT}`));
+}).listen(PORT, () => console.log(process.env.RP_DEV
+  ? `API del panel → http://localhost:${PORT}/api  (Vite la reenvía desde http://localhost:5173)`
+  : `Relatos de Papel → http://localhost:${PORT}  (tienda)  ·  http://localhost:${PORT}/admin  (administración)`));

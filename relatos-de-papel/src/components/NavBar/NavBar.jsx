@@ -1,7 +1,7 @@
 // Menú común a toda la tienda. Lo que muestra depende del contexto de sesión:
 //   invitado -> Catálogo e "Iniciar sesión"
 //   lector   -> "Hola, {nombre}", "Mi perfil" y "Cerrar sesión"
-//   admin    -> además, "Panel"
+//   admin    -> además, "Administración" (abre el panel del personal en /admin)
 // Todo con <Link>/<NavLink>: nunca <a href>, que recargaría la página y
 // perdería el estado en memoria.
 
@@ -45,7 +45,7 @@ export default function NavBar() {
         </NavLink>
         {isAdmin && (
           <NavLink to="/admin" className="navbar__link navbar__link--admin">
-            <IoShieldCheckmarkOutline aria-hidden="true" /> Panel
+            <IoShieldCheckmarkOutline aria-hidden="true" /> Administración
           </NavLink>
         )}
       </nav>

@@ -5,7 +5,16 @@ import "./Login.css";
 import { useAuth } from "../hooks/useAuth.js";
 import { useDocumentTitle } from "../hooks/useDocumentTitle.js";
 import { useLogin } from "../hooks/useLogin.js";
-import { USERS, ROLE_LABELS } from "../data/users.js";
+import { ROLE_LABELS } from "../utils/roles.js";
+
+// Cuentas de ejemplo de data/seed.json (solo para la demostración y el vídeo).
+// Las "admin" son personal del panel: al entrar ven "Panel" en el menú.
+const DEMO_USERS = [
+  { id: "ana", role: "customer", email: "ana@relatos.com", password: "1234" },
+  { id: "luis", role: "customer", email: "luis@relatos.com", password: "abcd" },
+  { id: "lucia", role: "admin", email: "admin@relatos.com", password: "admin123" },
+  { id: "admin", role: "admin", email: "admin@relatosdepapel.com", password: "Admin2026!" },
+];
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -138,7 +147,7 @@ export default function Login() {
         <section className="login__demo" aria-labelledby="login-demo-title">
           <h2 id="login-demo-title">Usuarios de prueba</h2>
           <div className="login__demo-list">
-            {USERS.map((demoUser) => (
+            {DEMO_USERS.map((demoUser) => (
               <button
                 key={demoUser.id}
                 type="button"

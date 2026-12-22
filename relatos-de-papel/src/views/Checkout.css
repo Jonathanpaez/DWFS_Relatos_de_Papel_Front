@@ -74,3 +74,9 @@
   outline: 2px solid var(--accent, #aa3bff);
   outline-offset: 3px;
 }
+
+.checkout-page__error {
+  color: #b42318;
+  font-weight: 600;
+  margin: 12px 0 0;
+}

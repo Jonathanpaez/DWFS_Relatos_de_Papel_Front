@@ -197,3 +197,11 @@
     display: none;
   }
 }
+
+/* "Panel" es un botón (abre la ventana modal de administración), con el mismo aspecto que los enlaces */
+.navbar__panel {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}

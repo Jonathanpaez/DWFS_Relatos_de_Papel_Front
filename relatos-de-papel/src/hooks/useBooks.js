@@ -1,17 +1,8 @@
-import { useEffect, useState } from "react";
 import { useCatalog } from "./useCatalog.js";
 
-const SIMULATED_LATENCY_MS = 600;
-
+// Libros del catálogo tal como llegan del servidor (base de datos única).
+// Mientras carga devuelve una lista vacía para que las vistas muestren el <Loader>.
 export function useBooks() {
-  const { books } = useCatalog();
-  const [loading, setLoading] = useState(true);
-  const [error] = useState("");
-
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), SIMULATED_LATENCY_MS);
-    return () => clearTimeout(timer);
-  }, []);
-
+  const { books, loading, error } = useCatalog();
   return { books: loading ? [] : books, loading, error };
 }

@@ -1,10 +1,13 @@
+import { useCallback, useEffect, useState } from "react";
 import { CatalogContext } from "./CatalogContext.js";
-import { BOOKS, cover } from "../data/books.js";
 import { useAuth } from "../hooks/useAuth.js";
-import { usePersistentState } from "../hooks/usePersistentState.js";
+import { api } from "../api/client.js";
 
-const CATALOG_KEY = "relatos.catalog.v1";
-const AUDIT_KEY = "relatos.auditLog.v1";
+// El catálogo ya no vive en el navegador: se lee de la base de datos única
+// (data/db.json) a través del servidor. Así, lo que el personal cambia en el
+// panel de administración (precios, stock, portadas, reseñas aprobadas...)
+// aparece en la tienda, y lo que se vende en la tienda descuenta el stock que
+// ve el panel.
 
 const NUMERIC_FIELDS = ["price", "stock", "year", "pages", "rating"];
 
@@ -17,70 +20,59 @@ function normalize(data) {
 }
 
 export default function CatalogProvider({ children }) {
-  const { user } = useAuth();
-  const [books, setBooks] = usePersistentState(CATALOG_KEY, BOOKS);
-  const [auditLog, setAuditLog] = usePersistentState(AUDIT_KEY, []);
+  const { isAdmin } = useAuth();
+  const [books, setBooks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [auditLog, setAuditLog] = useState([]);
+
+  const reload = useCallback(async () => {
+    try {
+      setBooks(await api("/tienda/libros"));
+      setError("");
+    } catch (err) {
+      setError(err.message || "No se pudo cargar el catálogo.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const reloadAudit = useCallback(async () => {
+    try {
+      setAuditLog(await api("/tienda/auditoria"));
+    } catch {
+      setAuditLog([]);
+    }
+  }, []);
+
+  useEffect(() => {
+    reload();
+  }, [reload]);
+
+  useEffect(() => {
+    if (isAdmin) reloadAudit();
+  }, [isAdmin, reloadAudit]);
 
   const getBook = (id) => books.find((book) => book.id === id);
 
-  const logChange = (action, book, fields = []) => {
-    const entry = {
-      id: `AU-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      date: new Date().toISOString(),
-      action,
-      bookId: book.id,
-      bookTitle: book.title,
-      fields,
-      user: user?.email ?? user?.name ?? "anónimo",
-    };
-    setAuditLog((previous) => [entry, ...previous]);
-  };
+  const replaceBook = (saved) =>
+    setBooks((previous) => previous.map((book) => (book.id === saved.id ? saved : book)));
 
-  const nextId = () => {
-    const max = books.reduce((acc, book) => Math.max(acc, Number(book.id.slice(3)) || 0), 0);
-    return `BK-${String(max + 1).padStart(4, "0")}`;
-  };
-
-  const addBook = (data) => {
-    const id = nextId();
-    const book = {
-      active: true,
-      rating: 0,
-      reviews: [],
-      ...normalize(data),
-      id,
-      coverUrl: data.coverUrl || cover(id),
-    };
+  const addBook = async (data) => {
+    const book = await api("/tienda/libros", { method: "POST", body: normalize(data) });
     setBooks((previous) => [...previous, book]);
-    logChange("alta", book);
+    reloadAudit();
     return book;
   };
 
-  const updateBook = (id, changes) => {
-    const current = getBook(id);
-    if (!current) return false;
-
-    const normalized = normalize(changes);
-    const fields = Object.keys(normalized).filter(
-      (field) => field !== "id" && normalized[field] !== current[field]
-    );
-    if (fields.length === 0) return true;
-
-    const patch = Object.fromEntries(fields.map((field) => [field, normalized[field]]));
-    setBooks((previous) => previous.map((book) => (book.id === id ? { ...book, ...patch } : book)));
-    logChange("edición", { ...current, ...patch }, fields);
+  const updateBook = async (id, changes) => {
+    if (!getBook(id)) return false;
+    replaceBook(await api(`/tienda/libros/${id}`, { method: "PUT", body: normalize(changes) }));
+    reloadAudit();
     return true;
   };
 
-  const setActive = (id, active) => {
-    const current = getBook(id);
-    if (!current) return false;
-    if (current.active === active) return true;
-
-    setBooks((previous) => previous.map((book) => (book.id === id ? { ...book, active } : book)));
-    logChange(active ? "reactivación" : "retirada", current, ["active"]);
-    return true;
-  };
+  const setActive = (id, active) => updateBook(id, { active });
 
   const checkStock = (lines) =>
     lines
@@ -91,6 +83,8 @@ export default function CatalogProvider({ children }) {
       })
       .filter((line) => line.quantity > line.available);
 
+  // El servidor ya descontó el stock al guardar el pedido; aquí solo se
+  // refleja al instante y luego se relee el catálogo para quedar al día.
   const discountStock = (lines) => {
     const sold = new Map();
     lines.forEach((line) => {
@@ -101,17 +95,21 @@ export default function CatalogProvider({ children }) {
         sold.has(book.id) ? { ...book, stock: Math.max(0, book.stock - sold.get(book.id)) } : book
       )
     );
+    reload();
   };
 
   const value = {
     books,
-    auditLog,
+    loading,
+    error,
+    auditLog: isAdmin ? auditLog : [],
     getBook,
     addBook,
     updateBook,
     setActive,
     checkStock,
     discountStock,
+    reload,
   };
 
   return <CatalogContext.Provider value={value}>{children}</CatalogContext.Provider>;

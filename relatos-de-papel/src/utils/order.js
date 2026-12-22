@@ -8,4 +8,4 @@ export function calculateTotals(lines) {
   return { subtotal, taxes, total: round2(subtotal + taxes) };
 }
 
-export const createOrderId = () => `PED-${Date.now().toString(36).toUpperCase()}`;
+// El número de pedido lo asigna el servidor al guardarlo en data/db.json.

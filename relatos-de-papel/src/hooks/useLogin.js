@@ -9,7 +9,8 @@ import { useAuth } from "./useAuth.js";
 import { clearFailures, getBlockedUntil, registerFailure } from "../utils/loginAttempts.js";
 
 // Un único mensaje para credenciales malas: no decimos si falla el correo o la
-// contraseña, para no revelar qué cuentas existen (RF-02).
+// contraseña, para no revelar qué cuentas existen (RF-02). La comprobación la
+// hace el servidor contra la base de datos única (data/db.json).
 const GENERIC_ERROR = "Correo o contraseña incorrectos.";
 
 const blockedMessage = (blockedUntil) => {
@@ -34,7 +35,14 @@ export function useLogin() {
     }
 
     setLoading(true);
-    const ok = await login(email, password);
+    let ok;
+    try {
+      ok = await login(email, password);
+    } catch (serverError) {
+      setLoading(false);
+      setError(serverError.message);
+      return false;
+    }
     setLoading(false);
 
     if (ok) {

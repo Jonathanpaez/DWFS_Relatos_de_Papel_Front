@@ -3,7 +3,8 @@ import { Link, useNavigate } from "react-router";
 import { IoBagHandleOutline, IoLogOutOutline, IoSettingsOutline } from "react-icons/io5";
 import "./Profile.css";
 import { useAuth } from "../hooks/useAuth.js";
-import { ROLE_LABELS } from "../data/users.js";
+import { roleLabelOf } from "../utils/roles.js";
+import { useAdminPanel } from "../hooks/useAdminPanel.js";
 import { formatDate, formatDateTime, formatPrice } from "../utils/format.js";
 
 const LAST_ORDERS = 5;
@@ -18,6 +19,7 @@ const initialsOf = (name) =>
 
 export default function Profile() {
   const { user, isAdmin, orders, logout } = useAuth();
+  const { openPanel } = useAdminPanel();
   const navigate = useNavigate();
   const lastOrders = orders.slice(0, LAST_ORDERS);
 
@@ -35,13 +37,13 @@ export default function Profile() {
         <div className="profile__identity">
           <h1 className="profile__name">{user.name}</h1>
           <p className="profile__email">{user.email}</p>
-          <span className={`profile__role profile__role--${user.role}`}>{ROLE_LABELS[user.role]}</span>
+          <span className={`profile__role profile__role--${user.role}`}>{roleLabelOf(user)}</span>
         </div>
         <div className="profile__header-actions">
           {isAdmin && (
-            <Link to="/admin" className="profile__button">
+            <button type="button" className="profile__button" onClick={() => openPanel()}>
               <IoSettingsOutline aria-hidden="true" /> Panel
-            </Link>
+            </button>
           )}
           <button type="button" className="profile__button" onClick={handleLogout}>
             <IoLogOutOutline aria-hidden="true" /> Cerrar sesión

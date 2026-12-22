@@ -1,17 +1,17 @@
 // Recuperar la contraseña (HU-02 · RF-03).
 //
 // La respuesta es SIEMPRE la misma, exista o no la cuenta: si cambiara,
-// cualquiera podría averiguar qué correos están registrados. Aquí solo se
-// simula; el correo de verdad llegará con SMTP en la Actividad 3.
+// cualquiera podría averiguar qué correos están registrados. La solicitud se
+// envía al servidor (/api/recuperar); el correo de verdad llegará con SMTP.
 
 import { useState } from "react";
 import { Link } from "react-router";
 import { IoMailOutline } from "react-icons/io5";
 import "./ForgotPassword.css";
 import { useDocumentTitle } from "../hooks/useDocumentTitle.js";
+import { api } from "../api/client.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const SEND_DELAY_MS = 600;
 
 export default function ForgotPassword() {
   useDocumentTitle("Recuperar contraseña");
@@ -36,11 +36,13 @@ export default function ForgotPassword() {
 
     setFieldError("");
     setSending(true);
-    // Latencia simulada, para que se vea el estado de envío.
-    setTimeout(() => {
-      setSending(false);
-      setSentTo(trimmed);
-    }, SEND_DELAY_MS);
+    // La respuesta es la misma aunque falle: no revela si la cuenta existe.
+    api("/recuperar", { method: "POST", body: { correo: trimmed } })
+      .catch(() => {})
+      .finally(() => {
+        setSending(false);
+        setSentTo(trimmed);
+      });
   };
 
   return (

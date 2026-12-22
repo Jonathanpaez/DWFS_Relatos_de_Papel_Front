@@ -1,10 +1,12 @@
 // Menú común a toda la tienda. Lo que muestra depende del contexto de sesión:
 //   invitado -> Catálogo e "Iniciar sesión"
 //   lector   -> "Hola, {nombre}", "Mi perfil" y "Cerrar sesión"
-//   admin    -> además, "Panel"
+//   admin    -> además, "Panel": abre el área administrativa en una ventana
+//               modal (sin volver a iniciar sesión)
 // Todo con <Link>/<NavLink>: nunca <a href>, que recargaría la página y
 // perdería el estado en memoria.
 
+import { startTransition } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 import {
   IoCartOutline,
@@ -16,18 +18,22 @@ import {
 import "./NavBar.css";
 import { useAuth } from "../../hooks/useAuth.js";
 import { useCart } from "../../hooks/useCart.js";
+import { useAdminPanel } from "../../hooks/useAdminPanel.js";
 
 export default function NavBar() {
   const { totalItems } = useCart();
   const { user, isAdmin, logout } = useAuth();
+  const { isOpen, openPanel } = useAdminPanel();
   const navigate = useNavigate();
 
   const cartLabel = `Carrito: ${totalItems} ${totalItems === 1 ? "libro" : "libros"}`;
   const firstName = user?.name.split(" ")[0];
 
+  // Primero salimos de la ruta (puede ser protegida, como /admin) y luego se
+  // cierra la sesión; si no, PrivateRoute mandaría al login.
   const handleLogout = () => {
-    logout();
     navigate("/", { replace: true });
+    startTransition(() => logout());
   };
 
   return (
@@ -44,9 +50,15 @@ export default function NavBar() {
           Catálogo
         </NavLink>
         {isAdmin && (
-          <NavLink to="/admin" className="navbar__link navbar__link--admin">
+          <button
+            type="button"
+            className="navbar__link navbar__link--admin navbar__panel"
+            onClick={() => openPanel()}
+            aria-haspopup="dialog"
+            aria-expanded={isOpen}
+          >
             <IoShieldCheckmarkOutline aria-hidden="true" /> Panel
-          </NavLink>
+          </button>
         )}
       </nav>
 

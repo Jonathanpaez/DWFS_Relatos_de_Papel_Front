@@ -11,7 +11,6 @@ import Cart from "./views/Cart.jsx";
 import Checkout from "./views/Checkout.jsx";
 import Profile from "./views/Profile.jsx";
 import Admin from "./views/Admin.jsx";
-import AdminBookForm from "./views/AdminBookForm.jsx";
 import NotFound from "./views/NotFound.jsx";
 
 export default function App() {
@@ -35,10 +34,10 @@ export default function App() {
           <Route path="profile" element={<Profile />} />
         </Route>
 
+        {/* /admin abre el panel (ventana modal); /admin/libros, /admin/ventas... abren ese módulo */}
         <Route path="admin" element={<PrivateRoute role="admin" />}>
           <Route index element={<Admin />} />
-          <Route path="books/new" element={<AdminBookForm />} />
-          <Route path="books/:bookId/edit" element={<AdminBookForm />} />
+          <Route path=":section" element={<Admin />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />
